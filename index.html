@@ -1,1 +1,284 @@
-<h1>Hello World</h1>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rising Sage | Master Your Mind. Rebuild Your Life.</title>
+<meta name="description" content="Rising Sage is a program for discipline, habits, psychology and physical transformation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #050505;
+    --white: #f5f5f5;
+    --gray: #8a8a8a;
+    --line: #262626;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1.25rem;
+    line-height: 1.6;
+  }
+  a { color: inherit; text-decoration: none; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.4rem 5vw;
+    background: rgba(5,5,5,0.85);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+    z-index: 10;
+  }
+  .logo { display: flex; align-items: center; gap: 0.7rem; }
+  .logo svg { width: 38px; height: 38px; }
+  .wordmark {
+    font-family: 'Archivo', sans-serif;
+    font-weight: 900;
+    letter-spacing: 0.18em;
+    font-size: 1.05rem;
+    text-transform: uppercase;
+  }
+  nav ul { display: flex; gap: 2.2rem; list-style: none; }
+  nav ul a {
+    font-family: 'Archivo', sans-serif;
+    font-weight: 500;
+    font-size: 0.75rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gray);
+    transition: color 0.3s;
+  }
+  nav ul a:hover { color: var(--white); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 8rem 5vw 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: '';
+    position: absolute; right: -10vw; bottom: -30vh;
+    width: 70vw; height: 70vw;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    box-shadow: 0 0 0 6vw rgba(255,255,255,0.01), 0 0 0 12vw rgba(255,255,255,0.008);
+    pointer-events: none;
+  }
+  .eyebrow {
+    font-family: 'Archivo', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gray);
+    margin-bottom: 2rem;
+  }
+  h1 {
+    font-family: 'Archivo', sans-serif;
+    font-weight: 900;
+    font-size: clamp(3rem, 10vw, 9rem);
+    line-height: 0.95;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+    max-width: 14ch;
+  }
+  h1 span { color: transparent; -webkit-text-stroke: 1.5px var(--white); }
+  .hero p {
+    margin-top: 2.5rem;
+    max-width: 34rem;
+    font-style: italic;
+    font-size: 1.5rem;
+    color: #cfcfcf;
+  }
+  .btn {
+    display: inline-block;
+    margin-top: 3rem;
+    padding: 1.2rem 3rem;
+    background: var(--white);
+    color: var(--black);
+    font-family: 'Archivo', sans-serif;
+    font-weight: 800;
+    font-size: 0.8rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    border: 1px solid var(--white);
+    transition: all 0.3s;
+    cursor: pointer;
+  }
+  .btn:hover { background: transparent; color: var(--white); }
+
+  /* SECTIONS */
+  section { padding: 9rem 5vw; border-top: 1px solid var(--line); }
+  h2 {
+    font-family: 'Archivo', sans-serif;
+    font-weight: 900;
+    font-size: clamp(2rem, 5vw, 4rem);
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    line-height: 1;
+    margin-bottom: 4rem;
+    max-width: 18ch;
+  }
+
+  /* PILLARS */
+  .pillars {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+  .pillar {
+    background: var(--black);
+    padding: 3.5rem 2.5rem;
+    transition: background 0.4s;
+  }
+  .pillar:hover { background: #0f0f0f; }
+  .pillar .num {
+    font-family: 'Archivo', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    color: var(--gray);
+  }
+  .pillar h3 {
+    font-family: 'Archivo', sans-serif;
+    font-weight: 800;
+    font-size: 1.6rem;
+    text-transform: uppercase;
+    margin: 1.5rem 0 1rem;
+  }
+  .pillar p { color: #b5b5b5; font-size: 1.15rem; }
+
+  /* MANIFESTO */
+  .manifesto { text-align: center; }
+  .manifesto blockquote {
+    font-style: italic;
+    font-size: clamp(1.8rem, 4vw, 3.2rem);
+    line-height: 1.3;
+    max-width: 22ch;
+    margin: 0 auto;
+  }
+  .manifesto cite {
+    display: block;
+    margin-top: 2rem;
+    font-family: 'Archivo', sans-serif;
+    font-style: normal;
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--gray);
+  }
+
+  /* WAITLIST */
+  .waitlist { text-align: center; }
+  .waitlist h2 { margin-left: auto; margin-right: auto; }
+  .waitlist p { color: #b5b5b5; max-width: 30rem; margin: 0 auto 3rem; }
+  form { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; }
+  input[type=email] {
+    width: min(100%, 24rem);
+    padding: 1.2rem 1.4rem;
+    background: transparent;
+    border: 1px solid #3a3a3a;
+    color: var(--white);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    outline: none;
+    transition: border-color 0.3s;
+  }
+  input[type=email]:focus { border-color: var(--white); }
+  form .btn { margin-top: 0; }
+
+  /* FOOTER */
+  footer {
+    padding: 3rem 5vw;
+    border-top: 1px solid var(--line);
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+    font-family: 'Archivo', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gray);
+  }
+
+  @media (max-width: 700px) {
+    nav ul { display: none; }
+    section { padding: 6rem 6vw; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#top" class="logo" aria-label="Rising Sage home">
+    <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M2 34 L14 14 L21 24 L27 16 L38 34 Z" fill="#f5f5f5"/>
+      <path d="M12 10 A8 8 0 0 1 28 10" stroke="#f5f5f5" stroke-width="2"/>
+      <line x1="20" y1="1" x2="20" y2="4" stroke="#f5f5f5" stroke-width="2"/>
+    </svg>
+    <span class="wordmark">Rising Sage</span>
+  </a>
+  <ul>
+    <li><a href="#pillars">The Method</a></li>
+    <li><a href="#manifesto">Manifesto</a></li>
+    <li><a href="#join">Join</a></li>
+  </ul>
+</nav>
+
+<header class="hero" id="top">
+  <div class="eyebrow">Mind. Discipline. Body.</div>
+  <h1>Stop drifting. <span>Start rising.</span></h1>
+  <p>A program for people done with excuses. Rebuild your mind, your habits and your body, guided by philosophy and psychology that actually work.</p>
+  <a href="#join" class="btn">Claim Your Place</a>
+</header>
+
+<section id="pillars">
+  <h2>Three pillars. One standard.</h2>
+  <div class="pillars">
+    <div class="pillar">
+      <div class="num">01</div>
+      <h3>Mind</h3>
+      <p>Face the psychological patterns holding you back, with the wisdom of the great philosophers and modern psychology.</p>
+    </div>
+    <div class="pillar">
+      <div class="num">02</div>
+      <h3>Discipline</h3>
+      <p>Build habits that hold when motivation fades. Systems over willpower, action over intention.</p>
+    </div>
+    <div class="pillar">
+      <div class="num">03</div>
+      <h3>Body</h3>
+      <p>Nutrition and physiology without the noise. A clear path out of obesity and into strength.</p>
+    </div>
+  </div>
+</section>
+
+<section class="manifesto" id="manifesto">
+  <blockquote>"You do not rise to the level of your goals. You fall to the level of your systems."</blockquote>
+  <cite>The Rising Sage Standard</cite>
+</section>
+
+<section class="waitlist" id="join">
+  <h2>The doors open soon.</h2>
+  <p>Join the waitlist for early access to the full program and video library.</p>
+  <form action="#" onsubmit="event.preventDefault(); this.innerHTML='<p>You are on the list. Stay ready.</p>';">
+    <input type="email" placeholder="Your email" required>
+    <button type="submit" class="btn">Join the Waitlist</button>
+  </form>
+</section>
+
+<footer>
+  <span>&copy; 2026 Rising Sage</span>
+  <span>Mind. Discipline. Body.</span>
+</footer>
+
+</body>
+</html>
