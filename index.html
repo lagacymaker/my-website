@@ -7,10 +7,10 @@
 <meta name="description" content="Rising Sage is a program for discipline, habits, psychology and physical transformation.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,500;0,800;0,900;1,900&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <style>
   :root {
-    --black: #050505;
+    --black: #000000;
     --white: #f5f5f5;
     --gray: #8a8a8a;
     --line: #262626;
@@ -30,35 +30,13 @@
   nav {
     position: fixed; top: 0; left: 0; right: 0;
     display: flex; justify-content: space-between; align-items: center;
-    padding: 1rem 5vw;
-    background: rgba(5,5,5,0.88);
+    padding: 0.6rem 5vw;
+    background: rgba(0,0,0,0.9);
     backdrop-filter: blur(8px);
     border-bottom: 1px solid var(--line);
     z-index: 10;
   }
-  .logo { display: flex; align-items: center; gap: 0.9rem; }
-  .logo svg { width: 54px; height: 54px; }
-  .wordmark { display: flex; flex-direction: column; line-height: 1; }
-  .wordmark .rising {
-    font-family: 'Archivo', sans-serif;
-    font-style: italic;
-    font-weight: 900;
-    font-size: 1.5rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    transform: skewX(-8deg);
-  }
-  .wordmark .sage {
-    font-family: 'Archivo', sans-serif;
-    font-weight: 500;
-    font-size: 0.8rem;
-    letter-spacing: 0.9em;
-    text-transform: uppercase;
-    margin-top: 0.35rem;
-    padding-top: 0.35rem;
-    border-top: 2px solid var(--white);
-    color: var(--white);
-  }
+  .logo img { height: 64px; width: auto; display: block; }
   nav ul { display: flex; gap: 2.2rem; list-style: none; }
   nav ul a {
     font-family: 'Archivo', sans-serif;
@@ -74,19 +52,16 @@
   /* HERO */
   .hero {
     min-height: 100vh;
-    display: flex; flex-direction: column; justify-content: center;
-    padding: 8rem 5vw 4rem;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center;
+    padding: 8rem 5vw 5rem;
     position: relative;
     overflow: hidden;
   }
-  .hero::after {
-    content: '';
-    position: absolute; right: -10vw; bottom: -30vh;
-    width: 70vw; height: 70vw;
-    border: 1px solid var(--line);
-    border-radius: 50%;
-    box-shadow: 0 0 0 6vw rgba(255,255,255,0.01), 0 0 0 12vw rgba(255,255,255,0.008);
-    pointer-events: none;
+  .phoenix {
+    width: min(420px, 70vw);
+    height: auto;
+    margin-bottom: 1rem;
   }
   .eyebrow {
     font-family: 'Archivo', sans-serif;
@@ -94,20 +69,20 @@
     letter-spacing: 0.35em;
     text-transform: uppercase;
     color: var(--gray);
-    margin-bottom: 2rem;
+    margin-bottom: 1.5rem;
   }
   h1 {
     font-family: 'Archivo', sans-serif;
     font-weight: 900;
-    font-size: clamp(3rem, 10vw, 9rem);
-    line-height: 0.95;
+    font-size: clamp(2.4rem, 7vw, 6rem);
+    line-height: 1;
     text-transform: uppercase;
     letter-spacing: -0.02em;
-    max-width: 14ch;
+    max-width: 16ch;
   }
   h1 span { color: transparent; -webkit-text-stroke: 1.5px var(--white); }
   .hero p {
-    margin-top: 2.5rem;
+    margin-top: 2rem;
     max-width: 34rem;
     font-style: italic;
     font-size: 1.5rem;
@@ -226,8 +201,7 @@
   @media (max-width: 700px) {
     nav ul { display: none; }
     section { padding: 6rem 6vw; }
-    .logo svg { width: 44px; height: 44px; }
-    .wordmark .rising { font-size: 1.2rem; }
+    .logo img { height: 52px; }
   }
 </style>
 </head>
@@ -235,22 +209,7 @@
 
 <nav>
   <a href="#top" class="logo" aria-label="Rising Sage home">
-    <!-- PHOENIX MARK: angular wings swept upward, lifted head, rising sun -->
-    <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <circle cx="32" cy="11" r="5" fill="#f5f5f5"/>
-      <!-- left wing blades -->
-      <path d="M30 30 L2 6 L10 26 L0 24 L12 38 L4 40 L18 50 L30 46 Z" fill="#f5f5f5"/>
-      <!-- right wing blades -->
-      <path d="M34 30 L62 6 L54 26 L64 24 L52 38 L60 40 L46 50 L34 46 Z" fill="#f5f5f5"/>
-      <!-- body and head -->
-      <path d="M32 18 L37 28 L34 38 L32 62 L30 38 L27 28 Z" fill="#f5f5f5"/>
-      <!-- tail flames -->
-      <path d="M32 62 L22 58 L28 54 M32 62 L42 58 L36 54" stroke="#f5f5f5" stroke-width="2" stroke-linecap="round"/>
-    </svg>
-    <span class="wordmark">
-      <span class="rising">Rising</span>
-      <span class="sage">Sage</span>
-    </span>
+    <img src="logo.png" alt="Rising Sage">
   </a>
   <ul>
     <li><a href="#pillars">The Method</a></li>
@@ -260,6 +219,7 @@
 </nav>
 
 <header class="hero" id="top">
+  <img src="phoenix.png" alt="Rising Sage phoenix emblem" class="phoenix">
   <div class="eyebrow">Mind. Discipline. Body.</div>
   <h1>Stop drifting. <span>Start rising.</span></h1>
   <p>A program for people done with excuses. Rebuild your mind, your habits and your body, guided by philosophy and psychology that actually work.</p>
